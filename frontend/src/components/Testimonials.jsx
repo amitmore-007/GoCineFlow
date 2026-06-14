@@ -29,21 +29,21 @@ const DURATION = 380
 function TestimonialSlide({ t }) {
   return (
     <div>
-      <svg className="w-10 h-8 text-[#F5A623] mb-7" fill="currentColor" viewBox="0 0 45 35">
+      <svg className="w-8 h-7 sm:w-10 sm:h-8 text-[#F5A623] mb-5 sm:mb-7" fill="currentColor" viewBox="0 0 45 35">
         <path d="M0 35V21.4C0 9.4 7.6 2 22.8 0l1.8 3.6C16 5.4 12 9.8 12 15.4h9V35H0zm25 0V21.4C25 9.4 32.6 2 47.8 0l1.8 3.6C41 5.4 37 9.8 37 15.4h9V35H25z" />
       </svg>
 
-      <p className="text-white text-xl lg:text-2xl font-light leading-relaxed mb-10">
+      <p className="text-white text-lg sm:text-xl lg:text-2xl font-light leading-relaxed mb-7 sm:mb-10">
         "{t.quote}"
       </p>
 
       <div className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full bg-[#F5A623]/20 border border-[#F5A623]/30 flex items-center justify-center shrink-0">
-          <span className="text-[#F5A623] font-bold text-sm">{t.initials}</span>
+        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#F5A623]/20 border border-[#F5A623]/30 flex items-center justify-center shrink-0">
+          <span className="text-[#F5A623] font-bold text-xs sm:text-sm">{t.initials}</span>
         </div>
         <div>
-          <p className="text-white font-semibold text-base">{t.name}</p>
-          <p className="text-white/40 text-sm mt-0.5">{t.role}</p>
+          <p className="text-white font-semibold text-sm sm:text-base">{t.name}</p>
+          <p className="text-white/40 text-xs sm:text-sm mt-0.5">{t.role}</p>
         </div>
       </div>
     </div>
@@ -52,9 +52,9 @@ function TestimonialSlide({ t }) {
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0)
-  const [prev, setPrev] = useState(null)
-  const [dir, setDir] = useState('next')
-  const [busy, setBusy] = useState(false)
+  const [prev, setPrev]       = useState(null)
+  const [dir, setDir]         = useState('next')
+  const [busy, setBusy]       = useState(false)
 
   const goTo = (index) => {
     if (busy || index === current) return
@@ -62,15 +62,10 @@ export default function Testimonials() {
     setPrev(current)
     setCurrent(index)
     setBusy(true)
-    setTimeout(() => {
-      setPrev(null)
-      setBusy(false)
-    }, DURATION)
+    setTimeout(() => { setPrev(null); setBusy(false) }, DURATION)
   }
 
-  const navigate = (delta) => {
-    goTo((current + delta + testimonials.length) % testimonials.length)
-  }
+  const navigate = (delta) => goTo((current + delta + testimonials.length) % testimonials.length)
 
   useEffect(() => {
     const timer = setInterval(() => navigate(1), 4000)
@@ -78,7 +73,7 @@ export default function Testimonials() {
   }, [current, busy])
 
   return (
-    <section id="testimonials" className="bg-black py-28">
+    <section id="testimonials" className="bg-black py-16 lg:py-28">
       <style>{`
         @keyframes tSlideInRight  { from { transform: translateX(70px); opacity: 0 } to { transform: translateX(0); opacity: 1 } }
         @keyframes tSlideInLeft   { from { transform: translateX(-70px); opacity: 0 } to { transform: translateX(0); opacity: 1 } }
@@ -86,14 +81,14 @@ export default function Testimonials() {
         @keyframes tSlideOutRight { from { transform: translateX(0); opacity: 1 } to { transform: translateX(70px);  opacity: 0 } }
       `}</style>
 
-      <div className="w-full px-10 lg:px-20">
+      <div className="w-full px-5 sm:px-8 lg:px-20">
 
         {/* Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10 lg:mb-14">
           <p className="text-[#F5A623] text-sm font-semibold tracking-[0.2em] uppercase mb-4">
             Testimonials
           </p>
-          <h2 className="text-4xl lg:text-5xl font-semibold text-white">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">
             Loved by Brands & Creators
           </h2>
         </div>
@@ -101,30 +96,24 @@ export default function Testimonials() {
         {/* Card */}
         <div className="max-w-4xl mx-auto">
           <div
-            className="relative overflow-hidden rounded-3xl border border-white/5 px-12 py-12 lg:px-16 lg:py-14"
+            className="relative overflow-hidden rounded-3xl border border-white/5 px-5 py-8 sm:px-10 sm:py-10 lg:px-16 lg:py-14"
             style={{ background: 'radial-gradient(ellipse at 80% 50%, #1f1e14 0%, #141414 65%)' }}
           >
-            {/* Outgoing slide */}
             {prev !== null && (
               <div
                 key={`out-${prev}`}
-                className="absolute inset-0 px-12 py-12 lg:px-16 lg:py-14"
-                style={{
-                  animation: `${dir === 'next' ? 'tSlideOutLeft' : 'tSlideOutRight'} ${DURATION}ms ease forwards`,
-                }}
+                className="absolute inset-0 px-5 py-8 sm:px-10 sm:py-10 lg:px-16 lg:py-14"
+                style={{ animation: `${dir === 'next' ? 'tSlideOutLeft' : 'tSlideOutRight'} ${DURATION}ms ease forwards` }}
               >
                 <TestimonialSlide t={testimonials[prev]} />
               </div>
             )}
 
-            {/* Incoming slide */}
             <div
               key={`in-${current}`}
-              style={
-                prev !== null
-                  ? { animation: `${dir === 'next' ? 'tSlideInRight' : 'tSlideInLeft'} ${DURATION}ms ease forwards` }
-                  : undefined
-              }
+              style={prev !== null
+                ? { animation: `${dir === 'next' ? 'tSlideInRight' : 'tSlideInLeft'} ${DURATION}ms ease forwards` }
+                : undefined}
             >
               <TestimonialSlide t={testimonials[current]} />
             </div>
@@ -147,9 +136,7 @@ export default function Testimonials() {
                   key={i}
                   onClick={() => goTo(i)}
                   className={`rounded-full transition-all duration-300 ${
-                    i === current
-                      ? 'w-6 h-2.5 bg-[#F5A623]'
-                      : 'w-2.5 h-2.5 bg-white/20 hover:bg-white/40'
+                    i === current ? 'w-6 h-2.5 bg-[#F5A623]' : 'w-2.5 h-2.5 bg-white/20 hover:bg-white/40'
                   }`}
                 />
               ))}

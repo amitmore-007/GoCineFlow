@@ -20,7 +20,6 @@ const team = [
   },
 ]
 
-// Each word gets its own overflow-hidden clip so it slides up independently
 const headingWords = [
   { text: 'The',        delay: 0.15 },
   { text: 'Minds',      delay: 0.25 },
@@ -44,13 +43,11 @@ export default function About() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="about" className="bg-black py-28">
-      <div className="w-full px-10 lg:px-20">
+    <section ref={sectionRef} id="about" className="bg-black py-16 lg:py-28">
+      <div className="w-full px-5 sm:px-8 lg:px-20">
 
         {/* ── Header ── */}
-        <div className="text-center mb-20">
-
-          {/* Label */}
+        <div className="text-center mb-12 lg:mb-20">
           <p
             className={`text-sm font-semibold tracking-widest uppercase text-[#F5A623] mb-5 ${visible ? 'anim-fade-up' : 'opacity-0'}`}
             style={visible ? { animationDelay: '0.05s' } : undefined}
@@ -58,8 +55,8 @@ export default function About() {
             Meet the Team
           </p>
 
-          {/* Word-by-word heading — each word clips from its own overflow:hidden frame */}
-          <h2 className="text-4xl lg:text-5xl font-semibold leading-tight flex flex-wrap justify-center">
+          {/* Word-by-word heading */}
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight flex flex-wrap justify-center">
             {headingWords.map((w) => (
               <span
                 key={w.text}
@@ -84,26 +81,24 @@ export default function About() {
             ))}
           </h2>
 
-          {/* Golden separator line — draws in from center */}
+          {/* Golden separator line */}
           <div
-            className={`mx-auto mt-6 h-px w-52 bg-gradient-to-r from-transparent via-[#F5A623] to-transparent ${visible ? 'anim-line-grow' : 'opacity-0'}`}
+            className={`mx-auto mt-6 h-px w-52 bg-linear-to-r from-transparent via-[#F5A623] to-transparent ${visible ? 'anim-line-grow' : 'opacity-0'}`}
             style={visible ? { animationDelay: '0.6s' } : undefined}
           />
         </div>
 
-        {/* ── Team cards — opposite-direction 3D entrance ── */}
-        <div className="flex flex-wrap justify-center gap-10">
+        {/* ── Team cards ── */}
+        <div className="flex flex-wrap justify-center gap-6 sm:gap-10">
           {team.map((member, index) => {
             const isLeft = index === 0
             return (
-              /* Outer wrapper: carries entrance animation */
               <div
                 key={member.id}
                 className={visible ? (isLeft ? 'anim-flip-left' : 'anim-flip-right') : 'opacity-0'}
                 style={visible ? { animationDelay: `${0.35 + index * 0.18}s` } : undefined}
               >
-                {/* Inner card: hover effects isolated from entrance transform */}
-                <div className="w-[30rem] lg:w-[32rem] rounded-3xl border border-white/5 overflow-hidden cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-[#F5A623]/60 hover:shadow-[0_0_40px_rgba(245,166,35,0.25),0_0_80px_rgba(245,166,35,0.1)]">
+                <div className="w-full sm:w-md lg:w-lg rounded-3xl border border-white/5 overflow-hidden cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-[#F5A623]/60 hover:shadow-[0_0_40px_rgba(245,166,35,0.25),0_0_80px_rgba(245,166,35,0.1)]">
 
                   {/* Photo */}
                   <div className="relative bg-[#1a1a1a]" style={{ aspectRatio: '4/3' }}>
@@ -117,8 +112,8 @@ export default function About() {
                         <div className="absolute inset-0 bg-linear-to-t from-[#141414] via-transparent to-transparent" />
                       </>
                     ) : (
-                      <div className="w-full h-full flex items-end bg-gradient-to-b from-[#2a2a2a] to-[#111]">
-                        <div className="w-full p-7 bg-gradient-to-t from-black/90 to-transparent">
+                      <div className="w-full h-full flex items-end bg-linear-to-b from-[#2a2a2a] to-[#111]">
+                        <div className="w-full p-7 bg-linear-to-t from-black/90 to-transparent">
                           <h3 className="text-white font-semibold text-2xl">{member.name}</h3>
                           <p className="text-[#F5A623] text-base font-medium mt-1.5">{member.role}</p>
                           <p className="text-white/50 text-base mt-3 leading-relaxed">{member.bio}</p>
@@ -129,10 +124,10 @@ export default function About() {
 
                   {/* Info */}
                   {member.image && (
-                    <div className="bg-[#141414] p-7">
-                      <h3 className="text-white font-semibold text-2xl">{member.name}</h3>
-                      <p className="text-[#F5A623] text-base font-medium mt-1.5">{member.role}</p>
-                      <p className="text-white/50 text-base mt-3 leading-relaxed">{member.bio}</p>
+                    <div className="bg-[#141414] p-6 sm:p-7">
+                      <h3 className="text-white font-semibold text-xl sm:text-2xl">{member.name}</h3>
+                      <p className="text-[#F5A623] text-sm sm:text-base font-medium mt-1.5">{member.role}</p>
+                      <p className="text-white/50 text-sm sm:text-base mt-3 leading-relaxed">{member.bio}</p>
                     </div>
                   )}
                 </div>

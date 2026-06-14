@@ -7,21 +7,19 @@ export default function Hero() {
       id="home"
       className="min-h-screen bg-black flex items-center overflow-hidden pt-20"
     >
-      <div className="w-full grid grid-cols-1 lg:grid-cols-[50%_50%] items-center min-h-[calc(100vh-80px)] mt-16">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-[50%_50%] items-center min-h-[calc(100vh-80px)] mt-4 lg:mt-16">
 
         {/* ── Left content ── */}
-        <div className="flex flex-col pl-22 pr-10 py-16">
+        <div className="flex flex-col px-5 sm:px-8 lg:pl-22 lg:pr-10 py-10 lg:py-16">
 
-          <p
-            className="anim-fade-up text-[15px] font-semibold tracking-[0.26em] uppercase text-[#F2CA5A]"
-            style={{ animationDelay: '0.15s' }}
-          >
+          <p className="anim-fade-up text-[13px] sm:text-[15px] font-semibold tracking-[0.26em] uppercase text-[#F2CA5A]"
+             style={{ animationDelay: '0.15s' }}>
             Go Cineflow Media
           </p>
 
           <h1
-            className="anim-fade-up font-semibold text-white mt-9"
-            style={{ fontSize: 'clamp(44px, 4.6vw, 68px)', lineHeight: 1.08, animationDelay: '0.3s' }}
+            className="anim-fade-up font-semibold text-white mt-5 lg:mt-9"
+            style={{ fontSize: 'clamp(36px, 4.6vw, 68px)', lineHeight: 1.08, animationDelay: '0.3s' }}
           >
             Cinematic<br />
             Storytelling<br />
@@ -29,7 +27,7 @@ export default function Hero() {
           </h1>
 
           <p
-            className="anim-fade-up text-white/50 text-[19px] leading-relaxed mt-7"
+            className="anim-fade-up text-white/50 text-base sm:text-[19px] leading-relaxed mt-5 lg:mt-7"
             style={{ animationDelay: '0.48s' }}
           >
             Podcasting. Production. Content Strategy.<br />
@@ -37,13 +35,13 @@ export default function Hero() {
           </p>
 
           <div
-            className="anim-fade-up flex flex-wrap items-center gap-4 mt-12"
+            className="anim-fade-up flex flex-wrap items-center gap-3 sm:gap-4 mt-8 lg:mt-12"
             style={{ animationDelay: '0.62s' }}
           >
             {/* Primary — golden gradient pill */}
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 text-[#111] font-medium text-[15px] px-7 py-3.5 rounded-full transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center gap-2 text-[#111] font-medium text-sm sm:text-[15px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-full transition-all duration-300 hover:scale-105"
               style={{
                 background: 'linear-gradient(to right, #FFD000 0%, #E8920A 100%)',
                 boxShadow: '0 0 22px 4px rgba(255,185,0,0.55)',
@@ -56,7 +54,7 @@ export default function Hero() {
             {/* Secondary — dark pill with play icon */}
             <a
               href="#work"
-              className="inline-flex items-center gap-2.5 bg-[#1c1c1c] border border-white/10 hover:border-white/25 text-white font-medium text-[15px] px-7 py-3.5 rounded-full transition-all duration-200"
+              className="inline-flex items-center gap-2.5 bg-[#1c1c1c] border border-white/10 hover:border-white/25 text-white font-medium text-sm sm:text-[15px] px-5 sm:px-7 py-3 sm:py-3.5 rounded-full transition-all duration-200"
             >
               <span className="w-6 h-6 rounded-full border border-white/25 flex items-center justify-center shrink-0">
                 <svg className="w-2.5 h-2.5 ml-px" fill="currentColor" viewBox="0 0 8 10">

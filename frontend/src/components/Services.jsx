@@ -31,42 +31,21 @@ const services = [
     icon: MicIcon,
     title: 'Podcasting',
     description: 'Professional podcast production from start to finish.',
-    features: [
-      'Multi-camera podcasts',
-      'Professional audio',
-      'Lighting setup',
-      'Podcast editing',
-      'Reels & shorts',
-      'Studio production',
-    ],
+    features: ['Multi-camera podcasts','Professional audio','Lighting setup','Podcast editing','Reels & shorts','Studio production'],
   },
   {
     id: 1,
     icon: TrendingIcon,
     title: 'Content & Strategy',
     description: 'Strategic content that builds brand awareness and drives growth.',
-    features: [
-      'Social media management',
-      'Branding strategy',
-      'Growth strategy',
-      'Content planning',
-      'Audience targeting',
-      'Creative campaigns',
-    ],
+    features: ['Social media management','Branding strategy','Growth strategy','Content planning','Audience targeting','Creative campaigns'],
   },
   {
     id: 2,
     icon: VideoIcon,
     title: 'Production',
     description: 'High-quality production for brands, creators, & agencies.',
-    features: [
-      'Brand films',
-      'Commercial shoots',
-      'Travel films',
-      'Reels production',
-      'YouTube production',
-      'Corporate films',
-    ],
+    features: ['Brand films','Commercial shoots','Travel films','Reels production','YouTube production','Corporate films'],
   },
 ]
 
@@ -87,33 +66,29 @@ export default function Services() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="services" className="bg-black py-28">
-      <div className="w-full px-10 lg:px-20">
-
+    <section ref={sectionRef} id="services" className="bg-black py-16 lg:py-28">
+      <div className="w-full px-5 sm:px-8 lg:px-20">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-20 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 mb-12 lg:mb-20 items-end">
           <div>
-            {/* Label — fades up */}
             <p
               className={`text-[#F5A623] text-sm font-semibold tracking-[0.2em] uppercase mb-4 ${visible ? 'anim-fade-up' : 'opacity-0'}`}
               style={visible ? { animationDelay: '0.05s' } : undefined}
             >
               What We Do
             </p>
-            {/* Heading — mask reveal: text slides up from beneath the overflow clip */}
             <div className="overflow-hidden">
               <h2
-                className={`text-6xl lg:text-7xl font-semibold text-white ${visible ? 'anim-text-slide' : 'opacity-0'}`}
+                className={`text-4xl sm:text-5xl lg:text-7xl font-semibold text-white ${visible ? 'anim-text-slide' : 'opacity-0'}`}
                 style={visible ? { animationDelay: '0.18s' } : undefined}
               >
                 Our Services
               </h2>
             </div>
           </div>
-
           <div className="lg:flex lg:items-end lg:justify-end">
             <p
-              className={`text-white/50 text-lg leading-relaxed max-w-md ${visible ? 'anim-fade-up' : 'opacity-0'}`}
+              className={`text-white/50 text-base lg:text-lg leading-relaxed max-w-md ${visible ? 'anim-fade-up' : 'opacity-0'}`}
               style={visible ? { animationDelay: '0.35s' } : undefined}
             >
               From ideation to execution, we help brands and creators create, scale, and grow.
@@ -121,7 +96,7 @@ export default function Services() {
           </div>
         </div>
 
-        {/* Cards — 3D perspective entrance, staggered */}
+        {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {services.map((service, index) => {
             const Icon = service.icon
@@ -129,36 +104,31 @@ export default function Services() {
             const cardDelay = 0.28 + index * 0.16
 
             return (
-              /* Outer wrapper carries the entrance animation */
               <div
                 key={service.id}
                 className={visible ? 'anim-card-3d' : 'opacity-0'}
                 style={visible ? { animationDelay: `${cardDelay}s` } : undefined}
               >
-                {/* Inner card carries hover effects — separate from animation transform */}
                 <div
                   onClick={() => setActiveCard(service.id)}
-                  className={`rounded-3xl p-10 cursor-pointer transition-all duration-300 hover:scale-[1.02] h-full ${
+                  className={`rounded-3xl p-6 sm:p-8 lg:p-10 cursor-pointer transition-all duration-300 hover:scale-[1.02] h-full ${
                     isActive
                       ? 'border border-[#F5A623]/70 bg-[#1a1610] shadow-[0_0_40px_rgba(245,166,35,0.25),0_0_80px_rgba(245,166,35,0.1)]'
                       : 'border border-white/5 bg-[#141414] hover:border-[#F5A623]/60 hover:shadow-[0_0_40px_rgba(245,166,35,0.25),0_0_80px_rgba(245,166,35,0.1)]'
                   }`}
                 >
-                  {/* Icon box */}
-                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-8 ${
+                  <div className={`w-14 h-14 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center mb-6 lg:mb-8 ${
                     isActive ? 'bg-[#F5A623]/20 text-[#F5A623]' : 'bg-white/8 text-[#F5A623]'
                   }`}>
                     <Icon />
                   </div>
-
-                  <h3 className="text-white font-semibold text-2xl mb-3">{service.title}</h3>
-                  <p className="text-white/50 text-base leading-relaxed mb-8">{service.description}</p>
-
-                  <ul className="flex flex-col gap-4">
+                  <h3 className="text-white font-semibold text-xl lg:text-2xl mb-3">{service.title}</h3>
+                  <p className="text-white/50 text-sm lg:text-base leading-relaxed mb-6 lg:mb-8">{service.description}</p>
+                  <ul className="flex flex-col gap-3 lg:gap-4">
                     {service.features.map((f) => (
                       <li key={f} className="flex items-center gap-3">
                         <CheckIcon />
-                        <span className="text-white/70 text-base">{f}</span>
+                        <span className="text-white/70 text-sm lg:text-base">{f}</span>
                       </li>
                     ))}
                   </ul>
@@ -167,7 +137,6 @@ export default function Services() {
             )
           })}
         </div>
-
       </div>
     </section>
   )

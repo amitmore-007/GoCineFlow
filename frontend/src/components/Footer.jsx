@@ -40,7 +40,7 @@ export default function Footer() {
   return (
     <footer className="bg-black border-t border-white/5">
       {/* Main grid */}
-      <div className="w-full px-10 lg:px-20 py-16">
+      <div className="w-full px-5 sm:px-8 lg:px-20 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 
           {/* Col 1 — Brand */}
@@ -139,7 +139,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/5">
-        <div className="w-full px-10 lg:px-20 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="w-full px-5 sm:px-8 lg:px-20 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-white/30 text-xs">
             © 2026 GoCineflow Media. All rights reserved.
           </p>

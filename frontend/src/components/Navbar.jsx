@@ -18,7 +18,7 @@ export default function Navbar() {
 
   return (
     <nav className="anim-nav fixed top-0 left-0 right-0 z-50 bg-black">
-      <div className="w-full px-12 lg:px-20 py-6 flex items-center justify-between">
+      <div className="w-full px-5 sm:px-8 lg:px-20 py-5 lg:py-6 flex items-center justify-between">
 
         {/* Logo — sits at the left edge */}
         <a href="#home" className="flex items-center gap-3 shrink-0">

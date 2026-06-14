@@ -28,30 +28,10 @@ const TrendingIcon = () => (
 )
 
 const steps = [
-  {
-    number: '01',
-    icon: LightbulbIcon,
-    title: 'Strategy & Planning',
-    description: 'We understand your goals, audience, and craft the perfect plan.',
-  },
-  {
-    number: '02',
-    icon: CameraIcon,
-    title: 'Production',
-    description: 'We shoot, record, and capture using top gear and a cinematic approach.',
-  },
-  {
-    number: '03',
-    icon: ScissorsIcon,
-    title: 'Editing & Optimization',
-    description: 'We edit, polish, and optimize for maximum impact across platforms.',
-  },
-  {
-    number: '04',
-    icon: TrendingIcon,
-    title: 'Distribution & Growth',
-    description: 'We distribute strategically and scale your content for real results.',
-  },
+  { number: '01', icon: LightbulbIcon, title: 'Strategy & Planning',   description: 'We understand your goals, audience, and craft the perfect plan.' },
+  { number: '02', icon: CameraIcon,    title: 'Production',            description: 'We shoot, record, and capture using top gear and a cinematic approach.' },
+  { number: '03', icon: ScissorsIcon,  title: 'Editing & Optimization',description: 'We edit, polish, and optimize for maximum impact across platforms.' },
+  { number: '04', icon: TrendingIcon,  title: 'Distribution & Growth', description: 'We distribute strategically and scale your content for real results.' },
 ]
 
 const headingWords = [
@@ -61,7 +41,7 @@ const headingWords = [
 ]
 
 export default function Process() {
-  const sectionRef = useRef(null)
+  const sectionRef            = useRef(null)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -76,11 +56,11 @@ export default function Process() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="process" className="bg-white py-28">
-      <div className="w-full px-10 lg:px-20">
+    <section ref={sectionRef} id="process" className="bg-white py-16 lg:py-28">
+      <div className="w-full px-5 sm:px-8 lg:px-20">
 
         {/* ── Header ── */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-12 lg:mb-20">
           <p
             className={`text-[#F5A623] text-sm font-semibold tracking-[0.2em] uppercase mb-4 ${visible ? 'anim-fade-up' : 'opacity-0'}`}
             style={visible ? { animationDelay: '0.05s' } : undefined}
@@ -88,14 +68,9 @@ export default function Process() {
             Our Process
           </p>
 
-          {/* Word-by-word heading */}
-          <h2 className="text-4xl lg:text-5xl font-semibold text-black flex flex-wrap justify-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-black flex flex-wrap justify-center">
             {headingWords.map((w) => (
-              <span
-                key={w.text}
-                className="overflow-hidden inline-block"
-                style={{ marginRight: '0.28em', verticalAlign: 'bottom' }}
-              >
+              <span key={w.text} className="overflow-hidden inline-block" style={{ marginRight: '0.28em', verticalAlign: 'bottom' }}>
                 <span
                   className={`inline-block ${visible ? 'anim-word' : 'opacity-0'}`}
                   style={visible ? { animationDelay: `${w.delay}s` } : undefined}
@@ -107,7 +82,7 @@ export default function Process() {
           </h2>
 
           <p
-            className={`text-black/50 text-lg mt-5 ${visible ? 'anim-fade-up' : 'opacity-0'}`}
+            className={`text-black/50 text-base lg:text-lg mt-5 ${visible ? 'anim-fade-up' : 'opacity-0'}`}
             style={visible ? { animationDelay: '0.48s' } : undefined}
           >
             A simple, proven process that turns ideas into impact.
@@ -115,26 +90,23 @@ export default function Process() {
         </div>
 
         {/* ── Step cards ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           {steps.map((step, index) => {
-            const Icon = step.icon
-            const cardDelay  = 0.2  + index * 0.13
-            const iconDelay  = cardDelay + 0.32
-            const numDelay   = cardDelay + 0.44
+            const Icon      = step.icon
+            const cardDelay = 0.2  + index * 0.13
+            const iconDelay = cardDelay + 0.32
+            const numDelay  = cardDelay + 0.44
 
             return (
-              /* Outer wrapper: card fall animation */
               <div
                 key={step.number}
                 className={visible ? 'anim-card-fall' : 'opacity-0'}
                 style={visible ? { animationDelay: `${cardDelay}s` } : undefined}
               >
-                {/* Inner card: hover effects */}
-                <div className="relative rounded-3xl p-10 flex flex-col items-center text-center gap-6 border border-black/8 bg-white transition-all duration-300 hover:scale-[1.02] hover:border-[#F5A623]/80 hover:shadow-xl hover:shadow-[#F5A623]/10 h-full">
+                <div className="relative rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col items-center text-center gap-5 lg:gap-6 border border-black/8 bg-white transition-all duration-300 hover:scale-[1.02] hover:border-[#F5A623]/80 hover:shadow-xl hover:shadow-[#F5A623]/10 h-full">
 
-                  {/* Step number — stamps in with spring */}
                   <span
-                    className={`text-6xl font-bold ${visible ? 'anim-number-stamp' : 'opacity-0'}`}
+                    className={`text-5xl lg:text-6xl font-bold ${visible ? 'anim-number-stamp' : 'opacity-0'}`}
                     style={{
                       background: 'linear-gradient(to right, #FFD000, #E8920A)',
                       WebkitBackgroundClip: 'text',
@@ -145,16 +117,15 @@ export default function Process() {
                     {step.number}
                   </span>
 
-                  {/* Icon box — spins in */}
                   <div
-                    className={`w-16 h-16 rounded-2xl bg-[#FFF5E0] flex items-center justify-center text-[#F5A623] ${visible ? 'anim-icon-spin' : 'opacity-0'}`}
+                    className={`w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-[#FFF5E0] flex items-center justify-center text-[#F5A623] ${visible ? 'anim-icon-spin' : 'opacity-0'}`}
                     style={visible ? { animationDelay: `${iconDelay}s` } : undefined}
                   >
                     <Icon />
                   </div>
 
-                  <h3 className="text-black font-semibold text-xl leading-tight">{step.title}</h3>
-                  <p className="text-black/50 text-base leading-relaxed">{step.description}</p>
+                  <h3 className="text-black font-semibold text-lg lg:text-xl leading-tight">{step.title}</h3>
+                  <p className="text-black/50 text-sm lg:text-base leading-relaxed">{step.description}</p>
                 </div>
               </div>
             )
