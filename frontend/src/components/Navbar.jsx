@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 // Replace with your Cloudinary logo URL
-const LOGO_URL = ''
+const LOGO_URL = 'https://res.cloudinary.com/dp3pjvvvy/image/upload/v1783912399/GO_CINEFLOW_advesh_website_m4stby.png'
 
 const navLinks = [
   { label: 'Home',         href: '#home' },
@@ -17,13 +17,13 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <nav className="anim-nav fixed top-0 left-0 right-0 z-50 bg-black">
-      <div className="w-full px-5 sm:px-8 lg:px-20 py-5 lg:py-6 flex items-center justify-between">
+    <nav className="anim-nav fixed top-0 left-0 right-0 z-50 h-24 bg-black border-b border-white/10">
+      <div className="h-full w-full px-5 sm:px-8 lg:px-20 flex items-center justify-between">
 
         {/* Logo — sits at the left edge */}
         <a href="#home" className="flex items-center gap-3 shrink-0">
           {LOGO_URL ? (
-            <img src={LOGO_URL} alt="GoCineflow" className="h-11 w-11 rounded-full object-cover" />
+            <img src={LOGO_URL} alt="GoCineflow" className="h-42 w-auto object-contain" />
           ) : (
             <div className="h-11 w-11 rounded-full bg-linear-to-br from-yellow-400 to-orange-500 flex items-center justify-center border-2 border-orange-400/60">
               <svg className="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 24 24">
@@ -31,12 +31,6 @@ export default function Navbar() {
               </svg>
             </div>
           )}
-          {/* GO white · CINE orange · FLOW white */}
-          <span className="text-xl font-semibold tracking-wide leading-none">
-            <span className="text-white">GO</span>
-            <span className="text-[#F5A623]">CINE</span>
-            <span className="text-white">FLOW</span>
-          </span>
         </a>
 
         {/* Desktop nav links — centered, spacious gaps */}
@@ -81,7 +75,7 @@ export default function Navbar() {
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="md:hidden bg-black border-t border-white/10 px-8 py-5 flex flex-col gap-5">
+        <div className="md:hidden bg-black/70 backdrop-blur-md border-t border-white/10 px-8 py-5 flex flex-col gap-5">
           {navLinks.map(({ label, href }) => (
             <a
               key={label}

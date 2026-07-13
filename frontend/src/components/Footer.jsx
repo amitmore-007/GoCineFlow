@@ -30,12 +30,6 @@ const YouTubeIcon = () => (
   </svg>
 )
 
-const TwitterIcon = () => (
-  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.63L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
-  </svg>
-)
-
 export default function Footer() {
   return (
     <footer className="bg-black border-t border-white/5">
@@ -64,14 +58,15 @@ export default function Footer() {
 
             <div className="flex gap-3 mt-1">
               {[
-                { Icon: InstagramIcon, href: '#' },
+                { Icon: InstagramIcon, href: 'https://www.instagram.com/shakti_kale_official?igsh=MWxoM3hvZThvOGlxeg==' },
                 { Icon: LinkedInIcon,  href: '#' },
-                { Icon: YouTubeIcon,   href: '#' },
-                { Icon: TwitterIcon,   href: '#' },
+                { Icon: YouTubeIcon,   href: 'https://www.youtube.com/@GoCineFlowMedia'},
               ].map(({ Icon, href }, i) => (
                 <a
                   key={i}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-9 h-9 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:border-white/30 transition-all duration-200"
                 >
                   <Icon />
@@ -116,20 +111,20 @@ export default function Footer() {
                 <svg className="w-4 h-4 shrink-0 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                hello@gocineflow.com
+                GoCineflow@gmail.com
               </li>
               <li className="flex items-center gap-3 text-white/45 text-sm">
                 <svg className="w-4 h-4 shrink-0 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                +91 12345 67890
+                +91 70380 51518
               </li>
               <li className="flex items-center gap-3 text-white/45 text-sm">
                 <svg className="w-4 h-4 shrink-0 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                Mumbai, Maharashtra
+                Pune, Maharashtra
               </li>
             </ul>
           </div>

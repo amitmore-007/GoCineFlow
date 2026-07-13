@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen bg-black flex items-center overflow-hidden pt-20"
+      className="min-h-screen bg-white flex items-center overflow-hidden pt-20"
     >
       <div className="w-full grid grid-cols-1 lg:grid-cols-[50%_50%] items-center min-h-[calc(100vh-80px)] mt-4 lg:mt-16">
 
@@ -18,7 +18,7 @@ export default function Hero() {
           </p>
 
           <h1
-            className="anim-fade-up font-semibold text-white mt-5 lg:mt-9"
+            className="anim-fade-up font-semibold text-black mt-5 lg:mt-9"
             style={{ fontSize: 'clamp(36px, 4.6vw, 68px)', lineHeight: 1.08, animationDelay: '0.3s' }}
           >
             Cinematic<br />
@@ -27,7 +27,7 @@ export default function Hero() {
           </h1>
 
           <p
-            className="anim-fade-up text-white/50 text-base sm:text-[19px] leading-relaxed mt-5 lg:mt-7"
+            className="anim-fade-up text-black/50 text-base sm:text-[19px] leading-relaxed mt-5 lg:mt-7"
             style={{ animationDelay: '0.48s' }}
           >
             Podcasting. Production. Content Strategy.<br />
